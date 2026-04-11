@@ -4,9 +4,14 @@ export interface Product {
   isNew: boolean;
   oldPrice: string;
   price: number;
+  discountedPrice?: number; // yeni ekledim
   description: string;
   category: string;
+  type: string;             // yeni ekledim
+  stock: number;            // yeni ekledim
+  brand: string;            // yeni ekledim
+  size: string[];           // yeni ekledim
   image: string;
   rating: number;
-  quantity?: number; // Sepet işlemleri için opsiyonel
+  quantity?: number;
 }

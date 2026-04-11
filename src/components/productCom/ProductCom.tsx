@@ -1,5 +1,4 @@
 import type { Product } from '../../types/Product';
-import { useCartStore } from '../../store/UseCardStore';
 import { useNavigate } from 'react-router-dom'; 
 
 interface Props {
@@ -7,7 +6,6 @@ interface Props {
 }
 
 const ProductCom = ({ product }: Props) => {
-  const addToCart = useCartStore((state) => state.addToCart);
   const navigate = useNavigate(); 
 
   const discount = product.oldPrice 
@@ -63,16 +61,6 @@ const ProductCom = ({ product }: Props) => {
             </>
           )}
         </div>
-
-        <button 
-          onClick={(e) => {
-            e.stopPropagation();
-            addToCart(product);
-          }}
-          className="mt-2 w-full bg-black text-white py-2 rounded-full text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        >
-          Sepete Ekle
-        </button>
       </div>
     </div>
   );

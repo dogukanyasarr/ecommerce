@@ -2,11 +2,18 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { Product } from '../types/Product';
 
+interface CartItem extends Product {
+  cartItemId: string; 
+  selectedSize: string;
+  selectedColor: string;
+  quantity: number;
+}
+
 interface CartState {
-  cart: Product[];
-  addToCart: (product: Product, quantity?: number) => void;
-  removeFromCart: (id: number) => void;
-  updateQuantity: (id: number, quantity: number) => void;
+  cart: CartItem[];
+  addToCart: (product: Product, quantity: number, size: string, color: string) => void;
+  removeFromCart: (cartItemId: string) => void;
+  updateQuantity: (cartItemId: string, quantity: number) => void;
   clearCart: () => void;
 }
 
@@ -15,36 +22,43 @@ export const useCartStore = create<CartState>()(
     (set) => ({
       cart: [],
 
-      addToCart: (product, quantity = 1) => set((state) => {
-        const existing = state.cart.find((item) => item._id === product._id);
+      addToCart: (product, quantity, size, color) => set((state) => {
+        const cartItemId = `${product._id}-${size}-${color}`;
+        const existing = state.cart.find((item) => item.cartItemId === cartItemId);
         
         if (existing) {
           return {
             cart: state.cart.map((item) =>
-              item._id === product._id 
-                ? { ...item, quantity: (item.quantity || 0) + quantity } 
+              item.cartItemId === cartItemId 
+                ? { ...item, quantity: item.quantity + quantity } 
                 : item
             ),
           };
         }
         
-        return { cart: [...state.cart, { ...product, quantity }] };
+        const newItem: CartItem = {
+          ...product,
+          cartItemId,
+          selectedSize: size,
+          selectedColor: color,
+          quantity
+        };
+
+        return { cart: [...state.cart, newItem] };
       }),
 
-      removeFromCart: (id) => set((state) => ({
-        cart: state.cart.filter((item) => item._id !== id),
+      removeFromCart: (cartItemId) => set((state) => ({
+        cart: state.cart.filter((item) => item.cartItemId !== cartItemId),
       })),
 
-      updateQuantity: (id, quantity) => set((state) => ({
+      updateQuantity: (cartItemId, quantity) => set((state) => ({
         cart: state.cart.map((item) =>
-          item._id === id ? { ...item, quantity: Math.max(1, quantity) } : item
+          item.cartItemId === cartItemId ? { ...item, quantity: Math.max(1, quantity) } : item
         ),
       })),
 
       clearCart: () => set({ cart: [] }),
     }),
-    {
-      name: 'cart-storage', // localStorage'daki anahtar adı
-    }
+    { name: 'cart-storage' }
   )
 );

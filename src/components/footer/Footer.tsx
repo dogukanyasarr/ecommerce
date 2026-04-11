@@ -16,7 +16,6 @@ import {
 const Footer = () => {
   return (
     <footer className="relative bg-[#F0F0F0] pt-10 pb-10 mt-24 md:mt-32">
-      {/* Siyah element */}
       <div className="max-w-screen-xl mx-auto px-4 absolute left-0 right-0 -top-20 md:-top-24">
         <div className="bg-black rounded-[20px] px-6 py-8 md:px-16 md:py-9 flex flex-col md:flex-row justify-between items-center gap-6 md:gap-8">
           <h2 className="text-white text-3xl md:text-4xl font-black leading-tight max-w-[550px]">
@@ -39,7 +38,6 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Footer */}
       <div className="max-w-screen-xl mx-auto px-4 mt-32 md:mt-24">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 mb-12 pt-4">
 

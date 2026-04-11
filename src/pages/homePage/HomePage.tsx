@@ -146,7 +146,7 @@ function HomePage() {
                 </div>
             </div>
             <HomeStyleSection />
-            <CustomerReviews />
+            <CustomerReviews view="carousel" />
             <Footer />
         </div>
     );
