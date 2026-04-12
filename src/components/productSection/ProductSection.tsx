@@ -7,21 +7,36 @@ interface ProductSectionProps {
   title: string;
   products: Product[];
   showViewAll?: boolean;
+  onViewAll?: () => void;
 }
 
-const ProductSection: React.FC<ProductSectionProps> = ({ title, products, showViewAll = false }) => {
+const ProductSection: React.FC<ProductSectionProps> = ({ 
+  title, 
+  products, 
+  showViewAll = false,
+  onViewAll 
+}) => {
   return (
     <section className="py-12 md:py-16">
       <div className="max-w-7xl mx-auto px-4">
         <h2 className="text-3xl md:text-5xl font-black text-center uppercase tracking-tighter mb-10">
           {title}
         </h2>
-        <div className="flex md:grid md:grid-cols-4 gap-4 md:gap-6 overflow-x-auto md:overflow-x-visible pb-4 md:pb-0 snap-x snap-mandatory scrollbar-hide">
+
+        <div className={`
+          flex md:grid gap-4 md:gap-6 pb-4 md:pb-0 
+          ${showViewAll 
+            ? "overflow-x-auto md:grid-cols-4 md:overflow-x-visible snap-x snap-mandatory scrollbar-hide" 
+            : "flex-wrap grid-cols-2 md:grid-cols-4"}
+        `}>
           {products.map((product) => (
             <Link 
               to={`/product/${product._id}`} 
               key={product._id} 
-              className="group flex flex-col gap-3 min-w-[200px] md:min-w-full snap-start"
+              className={`
+                group flex flex-col gap-3 snap-start transition-all duration-500
+                ${showViewAll ? "min-w-[200px] md:min-w-full" : "w-[calc(50%-8px)] md:w-full"}
+              `}
             >
               <div className="bg-[#F0EEED] rounded-[20px] aspect-square flex items-center justify-center p-6 overflow-hidden">
                 <img 
@@ -51,7 +66,9 @@ const ProductSection: React.FC<ProductSectionProps> = ({ title, products, showVi
                 <div className="flex items-center gap-2 font-bold">
                   <span className="text-lg md:text-xl">${product.price}</span>
                   {product.oldPrice && (
-                    <span className="text-gray-400 line-through decoration-1">${product.oldPrice}</span>
+                    <span className="text-gray-400 line-through decoration-1 text-sm md:text-base">
+                      ${product.oldPrice}
+                    </span>
                   )}
                 </div>
               </div>
@@ -61,7 +78,10 @@ const ProductSection: React.FC<ProductSectionProps> = ({ title, products, showVi
 
         {showViewAll && (
           <div className="flex justify-center mt-12">
-            <button className="w-full md:w-auto px-14 py-3 border border-black/10 rounded-full text-sm font-medium hover:bg-black hover:text-white transition-all duration-300">
+            <button 
+              onClick={onViewAll}
+              className="w-full md:w-auto px-14 py-4 border border-black/10 rounded-full text-base font-medium hover:bg-black hover:text-white transition-all duration-300 active:scale-95"
+            >
               View All
             </button>
           </div>

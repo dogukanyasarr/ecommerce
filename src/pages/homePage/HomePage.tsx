@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getProducts } from '../../services/Api'; // getReviews veya getUsers varsa buraya ekle
 import homeImage from "../../assets/images/homePage_image.jpg";
 import BrandLogos from "../../components/brandLogo/BrandLogo";
-import ProductSection from "../../components/productSection/ProductSection"; 
+import ProductSection from "../../components/productSection/ProductSection";
 import Divider from "../../components/divider";
 import HomeStyleSection from '../../components/homeStyleSection/HomeStyleSection';
 import CustomerReviews from "../../components/customerReviews/CustomerReviews";
@@ -12,7 +12,8 @@ import type { Product } from "../../types/Product";
 
 function HomePage() {
     const [showAllArrivals, setShowAllArrivals] = useState(false);
-    
+    const [showAllTopSelling, setShowAllTopSelling] = useState(false);
+
     const { data: products, isLoading, isError } = useQuery<Product[]>({
         queryKey: ['products'],
         queryFn: getProducts,
@@ -22,13 +23,13 @@ function HomePage() {
     if (isError) return <div className="p-20 text-center text-red-500">Bir hata oluştu!</div>;
 
     const totalProductsCount = products?.length || 0;
-    const totalBrandsCount = products 
-        ? new Set(products.map(p => p.brand).filter(Boolean)).size 
+    const totalBrandsCount = products
+        ? new Set(products.map(p => p.brand).filter(Boolean)).size
         : 0;
-    const happyCustomersCount = 30000 + (products?.length || 0); 
+    const happyCustomersCount = 30000 + (products?.length || 0);
 
     const newArrivals = showAllArrivals ? products : products?.slice(0, 4);
-    const topSelling = products?.slice(4, 8); 
+    const topSelling = showAllTopSelling ? products : products?.slice(4, 8);
 
     return (
         <div className="w-full">
@@ -83,18 +84,20 @@ function HomePage() {
 
             <BrandLogos />
 
-            <ProductSection 
-                title="NEW ARRIVALS" 
-                products={newArrivals || []} 
+            <ProductSection
+                title="NEW ARRIVALS"
+                products={newArrivals || []}
                 showViewAll={!showAllArrivals}
+                onViewAll={() => setShowAllArrivals(true)}
             />
 
             <Divider className="w-4/5 mx-auto" />
 
-            <ProductSection 
-                title="TOP SELLING" 
-                products={topSelling || []} 
-                showViewAll={true}
+            <ProductSection
+                title="TOP SELLING"
+                products={topSelling || []}
+                showViewAll={!showAllTopSelling}
+                onViewAll={() => setShowAllTopSelling(true)}
             />
             <HomeStyleSection />
             <CustomerReviews view="carousel" />
