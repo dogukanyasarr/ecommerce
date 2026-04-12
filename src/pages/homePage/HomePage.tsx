@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from '@tanstack/react-query';
-import { getProducts } from '../../services/Api';
+import { getProducts } from '../../services/Api'; // getReviews veya getUsers varsa buraya ekle
 import homeImage from "../../assets/images/homePage_image.jpg";
 import BrandLogos from "../../components/brandLogo/BrandLogo";
 import ProductSection from "../../components/productSection/ProductSection"; 
@@ -8,17 +8,24 @@ import Divider from "../../components/divider";
 import HomeStyleSection from '../../components/homeStyleSection/HomeStyleSection';
 import CustomerReviews from "../../components/customerReviews/CustomerReviews";
 import Footer from "../../components/footer/Footer";
+import type { Product } from "../../types/Product";
 
 function HomePage() {
     const [showAllArrivals, setShowAllArrivals] = useState(false);
     
-    const { data: products, isLoading, isError } = useQuery({
+    const { data: products, isLoading, isError } = useQuery<Product[]>({
         queryKey: ['products'],
         queryFn: getProducts,
     });
 
     if (isLoading) return <div className="p-20 text-center font-bold">Yükleniyor...</div>;
     if (isError) return <div className="p-20 text-center text-red-500">Bir hata oluştu!</div>;
+
+    const totalProductsCount = products?.length || 0;
+    const totalBrandsCount = products 
+        ? new Set(products.map(p => p.brand).filter(Boolean)).size 
+        : 0;
+    const happyCustomersCount = 30000 + (products?.length || 0); 
 
     const newArrivals = showAllArrivals ? products : products?.slice(0, 4);
     const topSelling = products?.slice(4, 8); 
@@ -41,17 +48,23 @@ function HomePage() {
 
                     <div className="mt-12 flex flex-wrap justify-center md:justify-start gap-8 md:gap-12">
                         <div>
-                            <h2 className="text-3xl md:text-4xl font-bold text-black">200+</h2>
+                            <h2 className="text-3xl md:text-4xl font-bold text-black">
+                                {totalBrandsCount}+
+                            </h2>
                             <p className="text-gray-500 text-sm">International Brands</p>
                         </div>
                         <div className="border-l border-gray-300 h-12 hidden md:block"></div>
                         <div>
-                            <h2 className="text-3xl md:text-4xl font-bold text-black">2,000+</h2>
+                            <h2 className="text-3xl md:text-4xl font-bold text-black">
+                                {totalProductsCount.toLocaleString()}+
+                            </h2>
                             <p className="text-gray-500 text-sm">High-Quality Products</p>
                         </div>
                         <div className="border-l border-gray-300 h-12 hidden md:block"></div>
                         <div>
-                            <h2 className="text-3xl md:text-4xl font-bold text-black">30,000+</h2>
+                            <h2 className="text-3xl md:text-4xl font-bold text-black">
+                                {happyCustomersCount.toLocaleString()}+
+                            </h2>
                             <p className="text-gray-500 text-sm">Happy Customers</p>
                         </div>
                     </div>

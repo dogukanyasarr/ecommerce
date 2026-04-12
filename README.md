@@ -1,4 +1,145 @@
-# Doğukan Yaşar
+# 🛍️ E-Commerce Web Application (E-Ticaret Platformu)
+
+Bu proje, modern web teknolojileri kullanılarak geliştirilmiş, yüksek performanslı ve kullanıcı dostu bir e-ticaret platformudur. Proje kapsamında sepet yönetimi, dinamik filtreleme, ürün detay sayfaları ve responsive tasarım gibi temel özellikler titizlikle uygulanmıştır.
+
+---
+
+## 🚀 Kullanılan Teknolojiler
+
+* **Core**: React (Functional Components, Hooks)
+* **Language**: TypeScript (Tip güvenliği ve sürdürülebilir kod mimarisi için)
+* **State Management**: Zustand (Performanslı ve merkezi state yönetimi, sepet verileri için persist middleware kullanımı)
+* **Data Fetching**: TanStack Query (React Query) (Sunucu verilerinin önbelleğe alınması ve yönetimi)
+* **Styling**: Tailwind CSS (Modern ve hızlı UI geliştirme süreci)
+* **Icons**: Lucide React
+* **Routing**: React Router DOM (Dinamik ve nested route yapıları)
+* **API**: Axios tabanlı API entegrasyonu
+
+---
+
+## 📦 Proje Özellikleri
+
+### 🏠 Ana Sayfa
+
+* Hero section (landing alanı)
+* Dinamik istatistikler (ürün, marka, kullanıcı)
+* Yeni gelen ürünler (New Arrivals)
+* Çok satan ürünler (Top Selling)
+* Responsive tasarım
+
+---
+
+### 🛒 Ürün Listeleme & Kategori
+
+* API üzerinden ürünlerin çekilmesi
+* Kategori bazlı filtreleme
+* Fiyat aralığı filtreleme
+* Ürün tipine göre filtreleme
+* Responsive filtre paneli (mobil uyumlu)
+
+---
+
+### 📄 Ürün Detay Sayfası
+
+* Ürün detay bilgileri
+* Rating sistemi (UI)
+* Renk ve beden seçimi
+* Adet seçimi
+* Sepete ekleme işlemi
+* Benzer ürünler (related products)
+
+---
+
+### 🧺 Sepet (Cart) Yönetimi
+
+* Ürün ekleme / çıkarma
+* Ürün adedi güncelleme
+* Sepet kalıcı (persist ile localStorage)
+* Toplam fiyat hesaplama
+* İndirim ve kargo hesaplama
+
+---
+
+### 🔍 Kullanıcı Deneyimi
+
+* Loading ve error state yönetimi
+* Responsive (mobil-first) tasarım
+* Modern ve sade UI yaklaşımı
+* Akıcı geçişler ve hover efektleri
+
+---
+
+## 🧠 State Yönetimi
+
+* **Server State** → TanStack Query
+  (API verileri, cache, loading & error yönetimi)
+
+* **Client State** → Zustand
+  (Sepet, kullanıcı etkileşimleri)
+
+---
+
+## 🧩 Proje Mimarisi
+
+Proje, sürdürülebilirlik ve okunabilirlik odaklı olarak modüler bir yapıda geliştirilmiştir:
+
+```
+src
+ ├ components     # Tekrar kullanılabilir UI bileşenleri
+ ├ pages          # Sayfa bazlı yapılar
+ ├ services       # API işlemleri
+ ├ store          # Zustand global state
+ ├ hooks          # Custom hooklar
+ ├ types          # TypeScript modelleri
+```
+
+---
+
+## 🔗 API
+
+Projede veri kaynağı olarak aşağıdaki API kullanılmıştır:
+
+* https://fakestoreapiserver.reactbd.org/api
+
+---
+
+## ⚙️ Kurulum
+
+Projeyi çalıştırmak için:
+
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## 🎯 Amaç
+
+Bu proje ile:
+
+* Modern React mimarisi
+* State management yaklaşımı
+* API entegrasyonu
+* Component bazlı yapı
+* UI/UX tasarım uyumu
+
+gibi konulardaki yetkinliğimi göstermeyi hedefledim.
+
+---
+
+## ✨ Ekstra Notlar
+
+* Proje tamamen **component bazlı** geliştirilmiştir
+* Kod okunabilirliği ve sürdürülebilirlik ön planda tutulmuştur
+* Figma tasarımına mümkün olduğunca sadık kalınmıştır
+
+---
+
+## 👨‍💻 Geliştirici
+
+**Doğukan Yaşar**
+---------------------------------------------------------
 
 - Web projesi oluşturuldu. 
 - Gerekli klasörler oluşturuldu.
