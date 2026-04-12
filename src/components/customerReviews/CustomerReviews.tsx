@@ -114,10 +114,10 @@ const CustomerReviews = ({ view = 'carousel' }: CustomerReviewsProps) => {
         </h2>
 
         <div className="flex gap-3">
-          <button onClick={() => scroll('left')} className="p-2 border rounded-full">
+          <button onClick={() => scroll('left')} className="p-2 rounded-full">
             <ArrowLeft />
           </button>
-          <button onClick={() => scroll('right')} className="p-2 border rounded-full">
+          <button onClick={() => scroll('right')} className="p-2 rounded-full">
             <ArrowRight />
           </button>
         </div>
