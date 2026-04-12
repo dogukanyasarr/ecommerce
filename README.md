@@ -22,3 +22,5 @@
 - Filtreleme kartını ayrı bir component haline getirerek sayfa yapısından ayırdım
 - Tüm sayfaların API response yapılarını kontrol ettim ve gerekli düzeltmeleri yaptım
 - Button componenti oluşturdum ve tüm sayfalardaki butonları tek bir component üzerinden yönetmeye başladım
+---------------------------------------------------------
+- Search bar'da tittle'a göre arama ekledim. Kodlar karmaşıklaştığı için karmaşıklığı önlemek için search bar'ı ayrı bir component olarak oluşturdum
