@@ -16,3 +16,9 @@
 - Category sayfasında filtreleme işlemi üzerinde çalıştım
 - Fiyat aralığı belirlemede max fiyat çalışıyor ancak min kısmı çalışmıyor
 - Min fiyat filtresini düzelttikten sonra filtreleme işlemini ayrı bir component olacak şekilde güncelleyeceğim
+---------------------------------------------------------
+- Anasayfadaki logoları kod karmaşıklığını azaltmak için ayrı bir component olarak oluşturdum
+- Filtreleme işleminde minimum ve maksimum fiyat aralığını sorunsuz şekilde çalışır hale getirdim
+- Filtreleme kartını ayrı bir component haline getirerek sayfa yapısından ayırdım
+- Tüm sayfaların API response yapılarını kontrol ettim ve gerekli düzeltmeleri yaptım
+- Button componenti oluşturdum ve tüm sayfalardaki butonları tek bir component üzerinden yönetmeye başladım

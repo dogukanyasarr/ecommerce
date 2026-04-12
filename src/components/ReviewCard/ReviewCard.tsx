@@ -8,7 +8,7 @@ interface Props {
 
 const ReviewCard = ({ data, isGrid = false }: Props) => {
   return (
-    <div className={`border border-gray-200 rounded-[20px] p-6 md:p-8 flex flex-col gap-3 bg-white h-full relative transition-shadow hover:shadow-sm`}>
+    <div className="border border-gray-200 rounded-[20px] p-6 md:p-8 flex flex-col gap-3 bg-white h-full relative transition-shadow hover:shadow-sm">
       
       {isGrid && (
         <button className="absolute top-6 right-6 text-gray-400 hover:text-black transition-colors">

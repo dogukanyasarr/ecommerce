@@ -1,184 +1,153 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { getProducts } from '../../services/Api';
 import type { Product } from '../../types/Product';
-
-import { 
-  ChevronRight, 
-  SlidersHorizontal, 
-  ChevronUp, 
-  ChevronDown, 
-  Check 
-} from 'lucide-react';
-
-import ProductCard from '../../components/productCom/ProductCom'; 
+import { ChevronRight, ChevronDown, SlidersHorizontal, ArrowLeft, ArrowRight } from 'lucide-react';
+import ProductCard from '../../components/productCom/ProductCom';
 import Footer from '../../components/footer/Footer';
-import Button from '../../components/button/Button';
+import Filter from '../../components/filter/Filter';
 
 const CategoryPage = () => {
   const { categoryName } = useParams<{ categoryName: string }>();
 
-  
-  const [priceRange, setPriceRange] = useState(200);
+  const [priceRange, setPriceRange] = useState({ min: 50, max: 200 });
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [selectedSize, setSelectedSize] = useState('Large');
+  const [selectedType, setSelectedType] = useState<string | null>(null);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const { data: products, isLoading } = useQuery<Product[]>({
     queryKey: ['products'],
     queryFn: getProducts,
   });
 
+  const productTypes = useMemo(() => {
+    if (!products) return [];
+    const types = products
+      .filter((p) => p.category.toLowerCase() === categoryName?.toLowerCase())
+      .map((p) => p.type)
+      .filter(Boolean);
+    return Array.from(new Set(types));
+  }, [products, categoryName]);
+
   const filteredProducts = useMemo(() => {
     if (!products) return [];
-    
     return products.filter((p) => {
-      const matchCategory = p.type.toLowerCase() === categoryName?.toLowerCase();
-      const matchPrice = p.price <= priceRange;
-      return matchCategory && matchPrice;
+      const matchCategory = p.category.toLowerCase() === categoryName?.toLowerCase();
+      const matchPrice = p.price >= priceRange.min && p.price <= priceRange.max;
+      const matchType = selectedType 
+        ? p.type.toLowerCase() === selectedType.toLowerCase() 
+        : true;
+
+      return matchCategory && matchPrice && matchType;
     });
-  }, [products, categoryName, priceRange]);
+  }, [products, categoryName, priceRange, selectedType]);
 
-
-
-  if (isLoading) return <div className="p-20 text-center font-medium italic">Loading products...</div>;
+  if (isLoading) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <div className="animate-pulse text-xl font-medium italic text-black/40">
+          Loading products...
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-10">
-      
-      <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8 border-t border-black/5 pt-4">
-        <span className="hover:text-black cursor-pointer">Home</span>
-        <ChevronRight size={14} />
-        <span className="text-black font-medium capitalize">{categoryName}</span>
-      </nav>
+    <div className="min-h-screen bg-white">
+      <div className="mx-auto max-w-7xl px-4 py-6 md:px-6 md:py-10">
+        <nav className="mb-6 flex items-center gap-2 text-sm text-gray-500">
+          <Link to="/" className="transition-colors hover:text-black">Home</Link>
+          <ChevronRight size={14} />
+          <span className="font-medium text-black capitalize">{categoryName}</span>
+        </nav>
 
-      <div className="flex flex-col md:flex-row gap-8">
-        
-        <aside className="hidden md:block w-72 shrink-0 border border-black/10 rounded-[20px] p-6 h-fit">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold">Filters</h2>
-            <SlidersHorizontal size={20} className="text-black/60" />
-          </div>
-
-          <div className="space-y-6">
-            <div className="border-t border-black/10 pt-6">
-              {['T-shirts', 'Shorts', 'Shirts', 'Hoodie', 'Jeans'].map((item) => (
-                <div key={item} className="flex items-center justify-between py-2 text-black/60 hover:text-black cursor-pointer group">
-                  <span className={categoryName?.toLowerCase() === item.toLowerCase() ? "text-black font-medium" : ""}>{item}</span>
-                  <ChevronRight size={16} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-              ))}
+        <div className="flex flex-col gap-20 md:flex-row">
+          <aside className={`fixed inset-0 z-50 bg-white p-6 transition-transform duration-300 md:static md:z-0 md:block md:w-64 md:translate-x-0 md:p-0 ${isFilterOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
+            <div className="flex items-center justify-between mb-6 md:hidden">
+              <h2 className="text-xl font-bold">Filters</h2>
+              <button onClick={() => setIsFilterOpen(false)} className="text-2xl">&times;</button>
             </div>
+            <Filter
+              categoryName={categoryName}
+              productTypes={productTypes}
+              priceRange={priceRange}
+              setPriceRange={setPriceRange}
+              selectedColor={selectedColor}
+              setSelectedColor={setSelectedColor}
+              selectedSize={selectedSize}
+              setSelectedSize={setSelectedSize}
+              selectedType={selectedType}
+              setSelectedType={setSelectedType}
+            />
+          </aside>
 
-            <div className="border-t border-black/10 pt-6">
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-bold">Price</span>
-                <ChevronUp size={20} />
-              </div>
-              <input 
-                type="range" 
-                min="0" 
-                max="500" 
-                value={priceRange}
-                onChange={(e) => setPriceRange(Number(e.target.value))}
-                className="w-full accent-black h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer" 
-              />
-              <div className="flex justify-between mt-2 text-sm font-medium">
-                <span>$0</span>
-                <span>${priceRange}</span>
-              </div>
-            </div>
-
-            <div className="border-t border-black/10 pt-6">
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-bold">Colors</span>
-                <ChevronUp size={20} />
-              </div>
-              <div className="grid grid-cols-5 gap-3">
-                {['#00C12B', '#F50606', '#F5DD06', '#F57906', '#06CAF5', '#063AF5', '#7D06F5', '#F506A4', '#FFFFFF', '#000000'].map((color) => (
-                  <button
-                    key={color}
-                    onClick={() => setSelectedColor(color)}
-                    className={`w-9 h-9 rounded-full border border-black/10 flex items-center justify-center transition-all ${selectedColor === color ? 'ring-2 ring-black ring-offset-2' : ''}`}
-                    style={{ backgroundColor: color }}
-                  >
-                    {selectedColor === color && <Check size={14} className={color === '#FFFFFF' ? 'text-black' : 'text-white'} />}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="border-t border-black/10 pt-6">
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-bold">Size</span>
-                <ChevronUp size={20} />
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {['XX-Small', 'X-Small', 'Small', 'Medium', 'Large', 'X-Large', 'XX-Large', '3X-Large', '4X-Large'].map((size) => (
-                  <button
-                    key={size}
-                    onClick={() => setSelectedSize(size)}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${selectedSize === size ? 'bg-black text-white' : 'bg-[#F0EEED] text-black/60 hover:bg-black/10'}`}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <Button variant="primary" className="w-full mt-4">
-              Apply Filter
-            </Button>
-          </div>
-        </aside>
-
-        <main className="flex-1">
-          <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-black uppercase tracking-tighter italic">{categoryName}</h1>
-            <div className="text-black/60 text-sm flex items-center gap-2">
-              Showing {filteredProducts.length} Products 
-              <span className="hidden md:inline">| Sort by: <span className="text-black font-bold cursor-pointer">Most Popular <ChevronDown size={14} className="inline" /></span></span>
-            </div>
-          </div>
-
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10">
-              {filteredProducts.map((product) => (
-                <div key={product._id} className="group relative">
-                   <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="py-20 text-center">
-              <p className="text-gray-500 text-lg font-medium italic">No products found in this category.</p>
-            </div>
-          )}
-          <div className="mt-16 pt-8 border-t border-black/10 flex items-center justify-between">
-            <Button variant="outline" className="px-4 py-2 rounded-lg text-sm">
-              Previous
-            </Button>
-
-            <div className="flex items-center gap-1">
-              {[1, 2, 3, '...', 8, 9, 10].map((num, i) => (
+          <main className="flex-1">
+            <div className="mb-6 flex items-center justify-between">
+              <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-black">
+                {categoryName}
+              </h1>
+              <div className="flex items-center gap-3">
+                <span className="hidden text-sm text-black/60 md:block">
+                  Showing 1-10 of 100 Products
+                </span>
                 <button 
-                  key={i} 
-                  className={`w-9 h-9 rounded-lg text-sm font-medium transition-all ${num === 1 ? 'bg-black/5 text-black' : 'text-black/50 hover:bg-gray-50'}`}
+                  onClick={() => setIsFilterOpen(true)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F0F0F0] md:hidden"
                 >
-                  {num}
+                  <SlidersHorizontal size={18} />
                 </button>
-              ))}
+                <div className="hidden items-center gap-1 text-sm md:flex">
+                  <span className="text-black/60">Sort by:</span>
+                  <button className="flex items-center gap-1 font-bold">
+                    Most Popular <ChevronDown size={14} />
+                  </button>
+                </div>
+              </div>
             </div>
+            {filteredProducts.length > 0 ? (
+              <div className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10">
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product._id} product={product} />
+                ))}
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-20">
+                <p className="text-lg font-medium italic text-gray-400">
+                  No products found.
+                </p>
+              </div>
+            )}
 
-            <Button variant="outline" className="px-4 py-2 rounded-lg text-sm">
-              Next
-            </Button>
-          </div>
-        </main>
+            <div className="mt-12 flex items-center justify-between border-t border-black/10 pt-6">
+              <button className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-bold transition-colors hover:bg-gray-50">
+                <ArrowLeft size={16} /> Previous
+              </button>
+              
+              <div className="flex items-center gap-1 overflow-x-auto">
+                {[1, 2, 3, '...', 8, 9, 10].map((num, i) => (
+                  <button
+                    key={i}
+                    className={`h-8 w-8 md:h-9 md:w-9 rounded-lg text-sm font-bold transition-all ${
+                      num === 1 
+                        ? 'bg-black/5 text-black' 
+                        : 'text-black/40 hover:text-black'
+                    }`}
+                  >
+                    {num}
+                  </button>
+                ))}
+              </div>
+
+              <button className="flex items-center gap-2 rounded-lg border border-black/10 px-4 py-2 text-sm font-bold transition-colors hover:bg-gray-50">
+                Next <ArrowRight size={16} />
+              </button>
+            </div>
+          </main>
+        </div>
       </div>
-    </div>
-    <Footer/>
+      <Footer />
     </div>
   );
 };

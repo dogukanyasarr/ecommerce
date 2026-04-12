@@ -56,16 +56,13 @@ const ProductPage = () => {
   return (
     <div className="w-full">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 md:py-10">
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8 overflow-x-auto whitespace-nowrap no-scrollbar border-t border-black/5 pt-4">
+        <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8 overflow-x-auto whitespace-nowrap no-scrollbar">
           <Link to="/" className="hover:text-black transition-colors">Home</Link>
           <ChevronRight size={14} className="shrink-0" />
           <Link to="/shop" className="hover:text-black transition-colors">Shop</Link>
           <ChevronRight size={14} className="shrink-0" />
-          <Link to={`/category/${product.category}`} className="hover:text-black transition-colors capitalize">{product.category}</Link>
-          <ChevronRight size={14} className="shrink-0" />
           <span className="text-black font-medium truncate">{product.title}</span>
         </nav>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start mb-20">
           <div className="flex flex-col-reverse md:flex-row gap-4">
             <div className="flex md:flex-col gap-3 overflow-x-auto shrink-0 no-scrollbar">
@@ -100,7 +97,7 @@ const ProductPage = () => {
                 </>
               )}
             </div>
-            <p className="text-sm md:text-base text-black/60 border-b border-black/10 pb-2 leading-relaxed">{product.description}</p>
+            <p className="text-sm md:text-base text-black/60 border-b border-black/10 pb-6 leading-relaxed">{product.description}</p>
 
             <ColorPicker selectedColor={selectedColor} onSelect={setSelectedColor} />
             <SizePicker selectedSize={selectedSize} onSelect={setSelectedSize} />
@@ -114,21 +111,29 @@ const ProductPage = () => {
           </div>
         </div>
 
-        <div className="mt-16"><CustomerReviews view="grid" /></div>
-        <div><ProductSection title="You Might Also Like" products={relatedProducts} showViewAll={false} /></div>
+        <div className="mt-16">
+          <CustomerReviews view="grid" />
+        </div>
+
+        <div className="mt-16">
+          <ProductSection 
+            title="YOU MIGHT ALSO LIKE" 
+            products={relatedProducts} 
+            showViewAll={false} 
+          />
+        </div>
       </div>
       <Footer/>
     </div>
   );
 };
-
 const ColorPicker = ({ selectedColor, onSelect }: any) => (
-  <div className="flex flex-col gap-3 border-b border-black/10 pb-3">
+  <div className="flex flex-col gap-3 border-b border-black/10 pb-4">
     <span className="text-base text-black/60">Select Colors</span>
     <div className="flex gap-3">
       {['#4F4631', '#314F4A', '#31344F'].map((color) => (
-        <button key={color} onClick={() => onSelect(color)} className={`w-7 h-7 rounded-full flex items-center justify-center transition-all border-2 ${selectedColor === color ? 'border-black' : 'border-transparent'}`} style={{ backgroundColor: color }}>
-          {selectedColor === color && <Check size={16} className="text-white" />}
+        <button key={color} onClick={() => onSelect(color)} className={`w-9 h-9 rounded-full flex items-center justify-center transition-all border-2 ${selectedColor === color ? 'border-black' : 'border-transparent'}`} style={{ backgroundColor: color }}>
+          {selectedColor === color && <Check size={18} className="text-white" />}
         </button>
       ))}
     </div>
@@ -140,7 +145,7 @@ const SizePicker = ({ selectedSize, onSelect }: any) => (
     <span className="text-base text-black/60">Choose Size</span>
     <div className="flex gap-2 flex-wrap">
       {['Small', 'Medium', 'Large', 'X-Large'].map((size) => (
-        <button key={size} onClick={() => onSelect(size)} className={`px-5 py-2 rounded-full text-sm md:text-base font-medium transition-all ${selectedSize === size ? 'bg-black text-white' : 'bg-[#F0EEED] text-black/60 hover:bg-black/10'}`}>
+        <button key={size} onClick={() => onSelect(size)} className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all ${selectedSize === size ? 'bg-black text-white' : 'bg-[#F0EEED] text-black/60 hover:bg-black/20'}`}>
           {size}
         </button>
       ))}
@@ -149,10 +154,10 @@ const SizePicker = ({ selectedSize, onSelect }: any) => (
 );
 
 const QuantitySelector = ({ quantity, setQuantity }: any) => (
-  <div className="flex items-center bg-[#F0EEED] px-6 py-4 rounded-full gap-8">
-    <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="text-black"><Minus size={20} /></button>
+  <div className="flex items-center bg-[#F0EEED] px-5 py-4 rounded-full gap-6 md:gap-8">
+    <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="text-black hover:scale-110 transition-transform"><Minus size={20} /></button>
     <span className="font-bold text-base min-w-[20px] text-center">{quantity}</span>
-    <button onClick={() => setQuantity(quantity + 1)} className="text-black"><Plus size={20} /></button>
+    <button onClick={() => setQuantity(quantity + 1)} className="text-black hover:scale-110 transition-transform"><Plus size={20} /></button>
   </div>
 );
 

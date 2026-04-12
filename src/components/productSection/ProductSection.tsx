@@ -16,13 +16,12 @@ const ProductSection: React.FC<ProductSectionProps> = ({ title, products, showVi
         <h2 className="text-3xl md:text-5xl font-black text-center uppercase tracking-tighter mb-10">
           {title}
         </h2>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <div className="flex md:grid md:grid-cols-4 gap-4 md:gap-6 overflow-x-auto md:overflow-x-visible pb-4 md:pb-0 snap-x snap-mandatory scrollbar-hide">
           {products.map((product) => (
             <Link 
               to={`/product/${product._id}`} 
               key={product._id} 
-              className="group flex flex-col gap-3"
+              className="group flex flex-col gap-3 min-w-[200px] md:min-w-full snap-start"
             >
               <div className="bg-[#F0EEED] rounded-[20px] aspect-square flex items-center justify-center p-6 overflow-hidden">
                 <img 
@@ -62,7 +61,7 @@ const ProductSection: React.FC<ProductSectionProps> = ({ title, products, showVi
 
         {showViewAll && (
           <div className="flex justify-center mt-12">
-            <button className="px-14 py-3 border border-black/10 rounded-full text-sm font-medium hover:bg-black hover:text-white transition-all duration-300">
+            <button className="w-full md:w-auto px-14 py-3 border border-black/10 rounded-full text-sm font-medium hover:bg-black hover:text-white transition-all duration-300">
               View All
             </button>
           </div>

@@ -24,16 +24,16 @@ export const useCartStore = create<CartState>()(
 
       addToCart: (product, quantity, size, color) => set((state) => {
         const cartItemId = `${product._id}-${size}-${color}`;
-        const existing = state.cart.find((item) => item.cartItemId === cartItemId);
         
-        if (existing) {
-          return {
-            cart: state.cart.map((item) =>
-              item.cartItemId === cartItemId 
-                ? { ...item, quantity: item.quantity + quantity } 
-                : item
-            ),
+        const existingItemIndex = state.cart.findIndex((item) => item.cartItemId === cartItemId);
+
+        if (existingItemIndex !== -1) {
+          const updatedCart = [...state.cart];
+          updatedCart[existingItemIndex] = {
+            ...updatedCart[existingItemIndex],
+            quantity: updatedCart[existingItemIndex].quantity + quantity
           };
+          return { cart: updatedCart };
         }
         
         const newItem: CartItem = {
